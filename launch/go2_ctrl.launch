@@ -1,0 +1,13 @@
+<launch>
+    <arg name="dry_run" default="false"/>
+    <arg name="network_interface" default="eth0"/>
+
+    <!-- Start the Go2 Control Node -->
+    <node pkg="go2_ros_ctrl" type="go2_control_node" name="go2_control_node" output="screen">
+        <param name="network_interface" value="$(arg network_interface)"/>
+        <param name="dry_run" value="$(arg dry_run)"/>
+    </node>
+
+    <!-- Start the Keyboard Teleop Node (in a new terminal usually, but here just for reference) -->
+    <!-- <node pkg="go2_ros_ctrl" type="keyboard_teleop.py" name="go2_teleop" output="screen"/> -->
+</launch>
